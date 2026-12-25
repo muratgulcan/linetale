@@ -1,0 +1,61 @@
+# Linetale
+
+[Türkçe](README.tr.md)
+
+A Claude Code plugin that draws how a part of **your own project** works, as a clickable flowchart, and tells you **what every running line says in plain language**.
+
+It is written for the people around the code as much as for developers: support, testers, analysts, new team members.
+
+## What you get
+One HTML file that opens in any browser, with nothing to install and nothing loaded from the internet:
+
+- **A real algorithm flowchart**: parallelograms for input and output, diamonds for decisions, cylinders for saved data, red shapes where the flow stops.
+- **The code behind each step.** Click a step: the lines that run are highlighted, and the meaning of each one is written right below it.
+- **"Where does it stop, and what to do?"** Every error message in the flow with its cause, what the user can do, and a button to the step.
+- **Search** by error message, class, function or field name.
+- **Linked flows**, and an optional "+" on lines changed in the current work.
+
+See `examples/shop/.flows/order.html` for a finished page. The shop in it is invented.
+
+## Install
+You need Claude Code and Node.js 18 or later.
+
+```
+/plugin marketplace add muratgulcan/linetale
+/plugin install linetale@linetale
+```
+
+To try it from a local copy: `claude --plugin-dir <path>/plugins/linetale`
+
+## Use
+Open Claude Code in your project and ask in your own words, or use the command:
+
+```
+/linetale:draw creating an order
+/linetale:draw update order
+```
+
+The page and its flow file are written to `.flows/` in your project. Any programming language works. Pages come in the language you write in; English and Turkish texts are built in, Claude translates the rest.
+
+## Why the page can be trusted
+Claude reads the code and writes a flow file; a script then compares it with your source. No page is written when
+
+- a quoted line is not on that line of the file,
+- an error message does not match the text in the code or the resource file,
+- a decision has a missing exit, or a step cannot be reached or never ends,
+- a file is outside the project, or a shown line looks like a password or key.
+
+When the code changes, `update` names the lines that moved and the explanations to read again.
+
+The script cannot judge whether an explanation is right or whether a condition was overlooked. Claude is told to check both, but it reads the code without running it, so have important pages read by someone who knows the code.
+
+**The page contains parts of your source code.** Share it only with people who may see that code.
+
+## Develop
+```
+node --test tests/build.test.mjs
+claude plugin validate plugins/linetale
+```
+
+## License
+[MIT](LICENSE)

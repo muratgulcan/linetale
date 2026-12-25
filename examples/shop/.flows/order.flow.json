@@ -1,0 +1,757 @@
+{
+  "lang": "en",
+  "root": "..",
+  "title": "How is an order created?",
+  "intro": "Follow the flow from top to bottom. Click a step to see its code and what each line says.",
+  "flows": [
+    {
+      "id": "order",
+      "title": "Creating an order",
+      "note": "The first problem found stops the order; nothing is saved before the payment succeeds.",
+      "steps": [
+        {
+          "id": "o1",
+          "kind": "start",
+          "text": "Start"
+        },
+        {
+          "id": "o2",
+          "kind": "io",
+          "text": "Input: customer, product, quantity",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 7,
+                  "code": "const { customerId, productCode, quantity } = request;",
+                  "text": "Take these three values out of the request."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "kind": "decision",
+          "text": "Is there a customer?",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 9,
+                  "code": "if (!customerId) {",
+                  "text": "Is the customer missing?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "kind": "error",
+          "side": true,
+          "text": "Error: no customer",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 10,
+                  "code": "throw new Error('Customer is required.');",
+                  "text": "Stop here and give this message."
+                }
+              ]
+            }
+          ],
+          "problems": [
+            {
+              "message": "Customer is required.",
+              "why": "The request has no customer.",
+              "fix": "Choose a customer and send again.",
+              "source": {
+                "file": "src/orders.js",
+                "text": "Customer is required."
+              }
+            }
+          ]
+        },
+        {
+          "id": "o5",
+          "kind": "decision",
+          "text": "Is the quantity 1 or more?",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 12,
+                  "code": "if (!Number.isInteger(quantity) || quantity < 1) {",
+                  "text": "Is it not a whole number, or smaller than 1?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o6",
+          "kind": "error",
+          "side": true,
+          "text": "Error: wrong quantity",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 13,
+                  "code": "throw new Error('Quantity must be at least 1.');",
+                  "text": "Stop here and give this message."
+                }
+              ]
+            }
+          ],
+          "problems": [
+            {
+              "message": "Quantity must be at least 1.",
+              "why": "The quantity is empty, zero, negative or not a whole number.",
+              "fix": "Write a whole number, 1 or more.",
+              "source": {
+                "file": "src/orders.js",
+                "text": "Quantity must be at least 1."
+              }
+            }
+          ]
+        },
+        {
+          "id": "o7",
+          "kind": "decision",
+          "text": "Does the product exist?",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 16,
+                  "code": "const product = findProduct(productCode);",
+                  "text": "Look for the product by its code."
+                },
+                {
+                  "line": 17,
+                  "code": "if (!product) {",
+                  "text": "Was nothing found?"
+                }
+              ]
+            },
+            {
+              "file": "src/stock.js",
+              "name": "findProduct",
+              "from": 6,
+              "to": 8,
+              "say": [
+                {
+                  "line": 7,
+                  "code": "return products.find(p => p.code === code);",
+                  "text": "Return the product with the same code, or nothing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o8",
+          "kind": "error",
+          "side": true,
+          "text": "Error: unknown product",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 18,
+                  "code": "throw new Error(`Product ${productCode} was not found.`);",
+                  "text": "Stop here and show the code that was not found."
+                }
+              ]
+            }
+          ],
+          "problems": [
+            {
+              "message": "Product … was not found.",
+              "why": "No product has this code.",
+              "fix": "Check the product code.",
+              "source": {
+                "file": "src/orders.js",
+                "text": "Product ${productCode} was not found."
+              }
+            }
+          ]
+        },
+        {
+          "id": "o9",
+          "kind": "decision",
+          "text": "Is there enough stock?",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 20,
+                  "code": "if (product.stock < quantity) {",
+                  "text": "Is the stock smaller than the quantity asked for?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o10",
+          "kind": "error",
+          "side": true,
+          "text": "Error: not enough stock",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 21,
+                  "code": "throw new Error(`Only ${product.stock} left in stock.`);",
+                  "text": "Stop here and show how many are left."
+                }
+              ]
+            }
+          ],
+          "problems": [
+            {
+              "message": "Only … left in stock.",
+              "why": "More items were asked for than there are.",
+              "fix": "Lower the quantity or wait for new stock.",
+              "source": {
+                "file": "src/orders.js",
+                "text": "Only ${product.stock} left in stock."
+              }
+            }
+          ]
+        },
+        {
+          "id": "o11",
+          "kind": "decision",
+          "text": "10 items or more?",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 24,
+                  "code": "const total = applyDiscount(product.price * quantity, quantity);",
+                  "text": "Multiply price and quantity, then ask for the discount."
+                }
+              ]
+            },
+            {
+              "file": "src/orders.js",
+              "name": "applyDiscount",
+              "from": 36,
+              "to": 41,
+              "say": [
+                {
+                  "line": 37,
+                  "code": "if (quantity >= 10) {",
+                  "text": "Are there 10 items or more?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o12",
+          "kind": "process",
+          "side": true,
+          "text": "Take 10% off",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "applyDiscount",
+              "from": 36,
+              "to": 41,
+              "say": [
+                {
+                  "line": 38,
+                  "code": "return amount * 0.9;",
+                  "text": "Give back 90% of the amount."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o13",
+          "kind": "call",
+          "text": "Take the payment",
+          "links": [
+            "payment"
+          ],
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 25,
+                  "code": "const payment = charge(customerId, total);",
+                  "text": "Charge the customer for the total."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o14",
+          "kind": "decision",
+          "text": "Was it paid?",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 26,
+                  "code": "if (!payment.ok) {",
+                  "text": "Did the payment fail?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o15",
+          "kind": "error",
+          "side": true,
+          "text": "Error: payment declined",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 27,
+                  "code": "throw new Error(`Payment was declined: ${payment.reason}`);",
+                  "text": "Stop here and add the reason to the message."
+                }
+              ]
+            }
+          ],
+          "problems": [
+            {
+              "message": "Payment was declined: …",
+              "why": "The bank refused, or did not answer three times.",
+              "fix": "Read the reason after the colon. Try again or use another card.",
+              "source": {
+                "file": "src/orders.js",
+                "text": "Payment was declined: ${payment.reason}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "o16",
+          "kind": "store",
+          "text": "Lower the stock",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 30,
+                  "code": "lowerStock(productCode, quantity);",
+                  "text": "Take the sold quantity off the stock."
+                }
+              ]
+            },
+            {
+              "file": "src/stock.js",
+              "name": "lowerStock",
+              "from": 10,
+              "to": 12,
+              "say": [
+                {
+                  "line": 11,
+                  "code": "findProduct(code).stock -= quantity;",
+                  "text": "Subtract it from the stock of this product."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o17",
+          "kind": "store",
+          "text": "Save the order",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 31,
+                  "code": "const order = { id: orders.length + 1, customerId, productCode, quantity, total };",
+                  "text": "Build the order and give it the next number."
+                },
+                {
+                  "line": 32,
+                  "code": "orders.push(order);",
+                  "text": "Add it to the list of orders."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o18",
+          "kind": "io",
+          "text": "Output: the order",
+          "code": [
+            {
+              "file": "src/orders.js",
+              "name": "createOrder",
+              "from": 6,
+              "to": 34,
+              "say": [
+                {
+                  "line": 33,
+                  "code": "return order;",
+                  "text": "Give the new order back."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o19",
+          "kind": "end",
+          "text": "End"
+        }
+      ],
+      "edges": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o5",
+          "Yes"
+        ],
+        [
+          "o3",
+          "o4",
+          "No"
+        ],
+        [
+          "o5",
+          "o7",
+          "Yes"
+        ],
+        [
+          "o5",
+          "o6",
+          "No"
+        ],
+        [
+          "o7",
+          "o9",
+          "Yes"
+        ],
+        [
+          "o7",
+          "o8",
+          "No"
+        ],
+        [
+          "o9",
+          "o11",
+          "Yes"
+        ],
+        [
+          "o9",
+          "o10",
+          "No"
+        ],
+        [
+          "o11",
+          "o13",
+          "No"
+        ],
+        [
+          "o11",
+          "o12",
+          "Yes"
+        ],
+        [
+          "o12",
+          "o13"
+        ],
+        [
+          "o13",
+          "o14"
+        ],
+        [
+          "o14",
+          "o16",
+          "Yes"
+        ],
+        [
+          "o14",
+          "o15",
+          "No"
+        ],
+        [
+          "o16",
+          "o17"
+        ],
+        [
+          "o17",
+          "o18"
+        ],
+        [
+          "o18",
+          "o19"
+        ],
+        [
+          "o4",
+          "o19"
+        ],
+        [
+          "o6",
+          "o19"
+        ],
+        [
+          "o8",
+          "o19"
+        ],
+        [
+          "o10",
+          "o19"
+        ],
+        [
+          "o15",
+          "o19"
+        ]
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Taking the payment",
+      "note": "Only a temporary bank problem is tried again.",
+      "steps": [
+        {
+          "id": "p1",
+          "kind": "start",
+          "text": "Start"
+        },
+        {
+          "id": "p2",
+          "kind": "decision",
+          "text": "Any tries left?",
+          "code": [
+            {
+              "file": "src/payment.js",
+              "name": "charge",
+              "from": 6,
+              "to": 15,
+              "say": [
+                {
+                  "line": 8,
+                  "code": "for (let attempt = 1; attempt <= RETRIES; attempt++) {",
+                  "text": "Try at most 3 times."
+                }
+              ]
+            },
+            {
+              "file": "src/payment.js",
+              "name": "RETRIES",
+              "from": 1,
+              "to": 1,
+              "say": [
+                {
+                  "line": 1,
+                  "code": "const RETRIES = 3;",
+                  "text": "The number of tries."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "kind": "io",
+          "side": true,
+          "text": "Output: no answer",
+          "code": [
+            {
+              "file": "src/payment.js",
+              "name": "charge",
+              "from": 6,
+              "to": 15,
+              "say": [
+                {
+                  "line": 14,
+                  "code": "return { ok: false, reason: 'the bank did not answer' };",
+                  "text": "Every try failed: say that the bank did not answer."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "kind": "call",
+          "text": "Ask the bank",
+          "code": [
+            {
+              "file": "src/payment.js",
+              "name": "charge",
+              "from": 6,
+              "to": 15,
+              "say": [
+                {
+                  "line": 9,
+                  "code": "result = gateway(customerId, amount);",
+                  "text": "Ask the bank to take the amount and keep its answer."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "kind": "decision",
+          "text": "Is the answer final?",
+          "code": [
+            {
+              "file": "src/payment.js",
+              "name": "charge",
+              "from": 6,
+              "to": 15,
+              "say": [
+                {
+                  "line": 10,
+                  "code": "if (result.ok || !result.temporary) {",
+                  "text": "Did it succeed, or fail for a lasting reason?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "kind": "io",
+          "text": "Output: the bank's answer",
+          "code": [
+            {
+              "file": "src/payment.js",
+              "name": "charge",
+              "from": 6,
+              "to": 15,
+              "say": [
+                {
+                  "line": 11,
+                  "code": "return result;",
+                  "text": "Give the answer back without another try."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "kind": "end",
+          "text": "End"
+        }
+      ],
+      "edges": [
+        [
+          "p1",
+          "p2"
+        ],
+        [
+          "p2",
+          "p4",
+          "Yes"
+        ],
+        [
+          "p2",
+          "p3",
+          "No"
+        ],
+        [
+          "p3",
+          "p7"
+        ],
+        [
+          "p4",
+          "p5"
+        ],
+        [
+          "p5",
+          "p6",
+          "Yes"
+        ],
+        [
+          "p5",
+          "p2",
+          "No"
+        ],
+        [
+          "p6",
+          "p7"
+        ]
+      ]
+    }
+  ]
+}

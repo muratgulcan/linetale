@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}"><head><meta charset="utf-8"><title>{{TITLE}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#eef1ff);--zone:light-dark(#eef2ff,#141a30);--co:#1240e0;--line:light-dark(#1240e0,#8ea6ff);--stop:light-dark(#c4122f,#ff8a99);--stopbg:light-dark(#ffeef0,#3a121b);--hi:light-dark(#ffe98a,#5a4a00);--add:light-dark(#0a7a3d,#63dc98);--mute:light-dark(#4a5066,#b3bad6);--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;overflow-wrap:break-word}h1{font-size:clamp(28px,4vw,40px)}h2{font-size:clamp(22px,2.6vw,29px)}h3{font-size:20px}p{margin:8px 0;max-width:72ch}
+header{background:var(--co);color:#fff;padding:26px max(3vw,16px)}
+.top{padding:22px max(3vw,16px) 0}.top label{font-weight:600;font-size:17px;display:grid;gap:4px}
+input{font:16px var(--sans);width:100%;max-width:640px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+button{font:600 15px var(--sans);min-height:44px;padding:8px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+:is(button,input,a,summary,.code):focus-visible{outline:3px solid var(--stop);outline-offset:1px}
+#hits:not(:empty){margin-top:10px}#hits ol{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}#hits li{border-bottom:1px solid var(--line)}#hits button{display:grid;gap:2px;width:100%;border:0;text-align:start;padding:9px 4px;font-weight:400;overflow-wrap:anywhere}#hits button:hover{background:var(--zone)}#hits mark{background:var(--hi);color:var(--ink)}
+details{border-block:1px solid var(--line);margin-top:18px}summary{cursor:pointer;font-weight:600;font-size:18px;min-height:44px;display:flex;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"+";width:22px;font-size:20px}details[open]>summary::before{content:"−"}details h3{margin:14px 0 4px;font-size:18px}
+.tb{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 18px}.tb td,.tb th{text-align:start;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);overflow-wrap:break-word}.tb td:last-child{overflow-wrap:anywhere}.tb .ms{color:var(--stop);font-weight:600}.tb button{min-height:36px;padding:4px 10px;font-size:14px;text-align:start}
+@media(max-width:760px){.tb thead{display:none}.tb tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.tb td{display:block;border:0;padding:2px 0}.tb td[data-l]::before{content:attr(data-l) ": ";font-weight:600}}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:24px max(3vw,16px) 60px}section{margin-bottom:56px}
+.pan{overflow-x:auto}.pan svg{display:block;width:100%;min-width:620px;max-width:900px;height:auto;margin-top:14px}
+svg text{font:600 17px var(--sans);fill:var(--ink);text-anchor:middle}svg .ref{font:14px var(--mono);fill:var(--mute)}svg .lb{font-size:16px;paint-order:stroke;stroke:var(--bg);stroke-width:6px}
+.sh{fill:var(--bg);stroke:var(--line);stroke-width:2.5}.error .sh{fill:var(--stopbg);stroke:var(--stop)}:is(.start,.end) .sh{fill:var(--co)}:is(.start,.end) text{fill:#fff}.decision .sh{fill:var(--zone)}
+.g{cursor:pointer;outline:none}.g:hover .sh,.g:focus-visible .sh{stroke-width:5}.g.sel .sh{fill:var(--hi);stroke-width:5}.g.sel text{fill:var(--ink)}
+.ed{fill:none;stroke:var(--ink);stroke-width:2}.ed.x{stroke:var(--stop);stroke-dasharray:7 5}
+#key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-top:12px}#key span{display:flex;align-items:center;gap:7px}#key svg{width:44px;height:24px}
+aside{position:fixed;inset:auto 0 0 0;height:56vh;background:var(--bg);border-top:4px solid var(--co);padding:14px 16px;overflow:auto;z-index:2}aside[hidden]{display:none}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#out p,.file{overflow-wrap:anywhere}#out a{color:var(--line);font-weight:600;margin-right:18px;display:inline-block;padding:6px 0}
+.file{margin:18px 0 6px;font-size:15px}.file b{display:block;font-size:17px}.file span{color:var(--mute)}
+.code{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--zone);padding:8px 0;font:13.5px/1.6 var(--mono);tab-size:4}
+.code div{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 12px 0 84px}.code i{font-style:normal;display:inline-block;width:74px;margin-left:-84px;margin-right:10px;text-align:right;color:var(--mute);user-select:none}.code u{text-decoration:none;color:var(--add);font-weight:700;margin-right:6px}
+.code .h{background:var(--hi)}.code .say{max-width:none;margin:0 0 5px;padding:5px 12px 6px 84px;font:15px/1.45 var(--sans);background:var(--bg);position:relative}.code .say::before{content:"\21B3";position:absolute;left:58px;color:var(--line);font-weight:600}
+.k{color:light-dark(#0b32b8,#a5b8ff);font-weight:600}.s{color:light-dark(#8a2a00,#ffbd8f)}.c{color:var(--mute)}.h .c,.h i{color:var(--ink)}
+.mark{background:var(--hi);padding:1px 6px}.plus{color:var(--add);font-weight:700}
+@media(min-width:1150px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}aside{position:sticky;top:12px;height:calc(100vh - 24px);border:0;border-inline-start:4px solid var(--co);padding:6px 0 6px 22px}#close{display:none}}
+@media(max-width:1149px){main:has(aside:not([hidden])){padding-bottom:62vh}}
+</style></head><body>
+<header><h1>{{TITLE}}</h1><p>{{INTRO}}</p></header>
+<div class="top"><label for="q">{{SEARCH}}<input type="search" id="q" placeholder="{{HINT}}" autocomplete="off" spellcheck="false"></label><div id="hits" role="status"></div>
+<details id="stuck"><summary>{{STUCK}}</summary><div id="rows"></div></details></div>
+<main><div>
+{{SECTIONS}}
+</div><aside id="side" aria-label="{{PANEL}}"><div class="bar"><button id="prev" type="button">{{PREV}}</button><button id="next" type="button">{{NEXT}}</button><button id="close" type="button">{{CLOSE}}</button></div><div id="out" aria-live="polite"></div></aside></main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script id="labels" type="application/json">{{LABELS}}</script>
+<script>{
+const $ = i => document.getElementById(i), read = i => JSON.parse($(i).textContent), S = read('data'), L = read('labels');
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const at = id => S.findIndex(s => s.id === id);
+
+// --- error table
+const go = s => `<button type="button" data-go="${s.id}">${esc(s.t)}</button>`;
+const table = (heads, rows) => `<table class="tb"><thead><tr>${heads.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ` data-l="${esc(heads[i])}"` : ' class="ms"'}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+$('rows').innerHTML = [...new Set(S.map(s => s.g))].map(g => {
+  const own = S.filter(s => s.g === g), rows = own.flatMap(s => s.p.map(p => [...p.map(esc), go(s)]));
+  return rows.length ? `<h3>${esc(own[0].gt)}</h3>` + table([L.message, L.why, L.fix, L.step], rows) : '';
+}).join('');
+if (!$('rows').innerHTML) $('stuck').hidden = true;
+
+// --- light syntax colours, by file type
+const HASH = /\.(py|rb|sh|bash|ya?ml|toml|pl|r|ex|exs|ps1|tf|cr|nim|jl)$/i, DASH = /\.(sql|lua|hs|elm|ada)$/i;
+const WORDS = 'abstract and as async await begin bool boolean break byte case catch char class const continue def default defer del do double elif else elseif end enum except export extends false final finally float fn for foreach from func function if impl implements import in include instanceof int interface internal is lambda let long loop match mut namespace new nil None not null object of or override package pass private protected pub public raise readonly record ref rescue return sealed select self short static string String struct super switch template then this throw throws trait true True False try type typeof undefined union unless until use using val var virtual void when where while with yield';
+const colour = file => {
+  const com = HASH.test(file) ? '#.*' : DASH.test(file) ? '--.*' : '\\/\\/.*|\\/\\*.*?(?:\\*\\/|$)|^\\s*\\*.*';
+  const re = new RegExp(`("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'|\`(?:[^\`\\\\]|\\\\.)*\`)|(${com})|(?<![\\w$])(${WORDS.split(' ').join('|')})(?![\\w$])`, 'g');
+  return t => { let o = '', i = 0; for (const m of t.matchAll(re)) { o += esc(t.slice(i, m.index)) + `<span class="${m[1] ? 's' : m[2] ? 'c' : 'k'}">${esc(m[0])}</span>`; i = m.index + m[0].length; } return o + esc(t.slice(i)); };
+};
+
+// --- step panel
+let cur = 0;
+const show = (i, move) => {
+  cur = i; const s = S[i], el = $('s-' + s.id), side = $('side');
+  document.querySelectorAll('.g.sel').forEach(e => e.classList.remove('sel')); el.classList.add('sel');
+  side.hidden = false; $('prev').disabled = i === 0; $('next').disabled = i === S.length - 1;
+  $('out').innerHTML = `<h3>${esc(s.t)}</h3>${s.d ? `<p>${esc(s.d)}</p>` : ''}${s.p.length ? table([L.message, L.why, L.fix], s.p.map(p => p.map(esc))) : ''}` +
+    (s.k.length ? `<p>${esc(L.linked)}: ${s.k.map(([t, u]) => `<a href="${esc(u)}"${u[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${esc(t)}</a>`).join('')}</p>` : '') +
+    (s.c.length ? `<p><span class="mark">${esc(L.yellow)}</span> ${esc(L.yellowRest)}${s.c.some(b => b.l.some(l => l[2])) ? ` <span class="plus">+</span> ${esc(L.added)}` : ''}</p>` : `<p>${esc(s.x || L.noCode)}</p>`) +
+    s.c.map(b => { const paint = colour(b.f); return `<div class="file"><b>${esc(b.n)}, ${esc(L.lines)} ${b.a}-${b.a + b.l.length - 1}</b><span>${esc(b.f)}</span></div><div class="code" tabindex="0" dir="ltr">${b.l.map((l, j) => `<div class="${l[1] ? 'h' : ''}"><i>${l[2] ? '<u>+</u>' : ''}${b.a + j}</i>${paint(l[0]) || ' '}</div>${b.w[j] ? `<p class="say" dir="auto">${esc(b.w[j])}</p>` : ''}`).join('')}</div>`; }).join('');
+  side.scrollTop = 0; const h = side.querySelector('.h');
+  if (h && h.offsetTop > side.clientHeight * .75) side.scrollTop = h.offsetTop - side.clientHeight * .45;
+  if (move) el.scrollIntoView({ block: 'center', inline: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+};
+S.forEach((s, i) => { const e = $('s-' + s.id); e.addEventListener('click', () => show(i)); e.addEventListener('keydown', v => { if (v.key === 'Enter' || v.key === ' ') { v.preventDefault(); show(i); } }); });
+$('prev').addEventListener('click', () => show(cur - 1, true)); $('next').addEventListener('click', () => show(cur + 1, true)); $('close').addEventListener('click', () => { $('side').hidden = true; });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(at(b.dataset.go), true); });
+
+// --- search: accents and letter case do not matter
+const plain = t => [...t].map(c => { const p = c.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace('ı', 'i'); return p.length === c.length ? p : c; }).join('');
+const words = t => plain(t).split(/[^\p{L}\p{N}_]+/u).filter(Boolean);
+const INDEX = S.flatMap((s, i) => {
+  const r = [[9, L.step, s.t], [5, L.note, s.d]];
+  for (const [m, w, f] of s.p) r.push([8, L.message, m, m + ' ' + w], [4, `${L.why}, ${L.fix}`, w + ' ' + f]);
+  for (const b of s.c) { r.push([6, L.code, `${b.f} ${b.n}`]); b.l.forEach((l, j) => { if (l[1]) r.push([2, `${L.line} ${b.a + j}`, l[0].trim()]); if (b.w[j]) r.push([3, `${L.line} ${b.a + j}`, b.w[j]]); }); }
+  return r.filter(x => x[2]).map(([p, k, t, all]) => ({ i, p, k, t, x: plain(all || t) }));
+});
+const find = q => {
+  const s = plain(q).trim(), w = [...new Set(words(q))]; if (s.length < 2 || !w.length) return [];
+  const run = min => { const best = new Map(); for (const e of INDEX) { const n = w.filter(x => e.x.includes(x)).length; if (n < min) continue; const own = words(e.x), p = e.p + n * 3 + (e.x.includes(s) ? 3 : 0) + w.filter(x => own.includes(x)).length * 2; if (!best.has(e.i) || best.get(e.i).score < p) best.set(e.i, { ...e, score: p }); } return [...best.values()].sort((a, b) => b.score - a.score || a.i - b.i); };
+  const r = run(w.length); return r.length || w.length < 3 ? r : run(Math.ceil(w.length * .6));
+};
+const mark = (t, q) => { const k = plain(t); if (k.length !== t.length) return esc(t); const on = Array(t.length).fill(0); for (const x of words(q)) if (x.length > 1) for (let p = k.indexOf(x); p >= 0; p = k.indexOf(x, p + 1)) on.fill(1, p, p + x.length); let o = '', i = 0; while (i < t.length) { let j = i; while (j < t.length && on[j] === on[i]) j++; const c = esc(t.slice(i, j)); o += on[i] ? `<mark>${c}</mark>` : c; i = j; } return o; };
+$('q').addEventListener('input', () => {
+  const q = $('q').value, r = find(q), N = 12;
+  $('hits').innerHTML = plain(q).trim().length < 2 ? '' : r.length ? `<b>${esc(L.found.replace('{n}', r.length))}${r.length > N ? `, ${esc(L.closest.replace('{n}', N))}` : ''}</b><ol>${r.slice(0, N).map(e => `<li><button type="button" data-go="${S[e.i].id}"><b>${esc(S[e.i].t)}</b><span>${esc(S[e.i].gt)}</span><span>${esc(e.k)}: ${mark(e.t.length > 220 ? e.t.slice(0, 220) + '…' : e.t, q)}</span></button></li>`).join('')}</ol>` : esc(L.none);
+});
+if (innerWidth >= 1150) show(Math.min(1, S.length - 1)); else $('side').hidden = true;
+}</script>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "name": "linetale",
+  "version": "0.1.0",
+  "description": "Draws a clickable algorithm flowchart of any part of your project, explains every running line in plain language and lists where users get stuck. Every quoted line is checked against your code.",
+  "author": {
+    "name": "muratgulcan",
+    "url": "https://github.com/muratgulcan"
+  },
+  "homepage": "https://github.com/muratgulcan/linetale",
+  "repository": "https://github.com/muratgulcan/linetale",
+  "license": "MIT",
+  "keywords": [
+    "flowchart",
+    "code-explanation",
+    "onboarding",
+    "documentation",
+    "support"
+  ]
+}

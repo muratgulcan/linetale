@@ -1,0 +1,8 @@
+{
+  "name": "linetale",
+  "description": "Flowcharts that explain your code line by line",
+  "owner": { "name": "muratgulcan", "url": "https://github.com/muratgulcan" },
+  "plugins": [
+    { "name": "linetale", "source": "./plugins/linetale", "description": "Clickable flowchart of your code, with a plain-language meaning for every running line" }
+  ]
+}
