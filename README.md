@@ -10,10 +10,7 @@ A Claude Code plugin that draws how a part of **your own project** works, as a c
 
 It is written for the people around the code as much as for developers: support, testers, analysts, new team members.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.png">
-  <img src="docs/flow-light.png" alt="A flowchart of creating an order; the selected step shows its code, with the meaning of the running line written below it">
-</picture>
+<a href="https://muratgulcan.github.io/linetale/"><img src="docs/demo.gif" alt="A tour of the live demo: clicking a step shows its code with the meaning of the running line below it; the error table lists causes, what to do and a button that jumps to the step"></a>
 
 ## What you get
 One HTML file that opens in any browser, with nothing to install and nothing loaded from the internet:

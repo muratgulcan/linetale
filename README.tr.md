@@ -10,10 +10,7 @@
 
 Yalnızca yazılımcılar için değil; destek, test, analiz ekipleri ve ekibe yeni katılanlar için de.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.png">
-  <img src="docs/flow-light.png" alt="Sipariş oluşturma akış şeması; seçilen adımın kodu ve çalışan satırın ne dediği yanında yazıyor">
-</picture>
+<a href="https://muratgulcan.github.io/linetale/"><img src="docs/demo.gif" alt="Canlı demoda kısa bir tur: adıma tıklayınca kodu ve çalışan satırın ne dediği görünür; hata tablosu nedeni, ne yapmalı bilgisini ve adıma giden düğmeyi gösterir"></a>
 
 ## Ne çıkarır?
 Her tarayıcıda açılan tek bir HTML dosyası. Kurulum istemez, internetten bir şey yüklemez.
