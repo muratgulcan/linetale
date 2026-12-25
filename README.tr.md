@@ -6,6 +6,11 @@
 
 Yalnızca yazılımcılar için değil; destek, test, analiz ekipleri ve ekibe yeni katılanlar için de.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.png">
+  <img src="docs/flow-light.png" alt="Sipariş oluşturma akış şeması; seçilen adımın kodu ve çalışan satırın ne dediği yanında yazıyor">
+</picture>
+
 ## Ne çıkarır?
 Her tarayıcıda açılan tek bir HTML dosyası. Kurulum istemez, internetten bir şey yüklemez.
 
@@ -14,6 +19,11 @@ Her tarayıcıda açılan tek bir HTML dosyası. Kurulum istemez, internetten bi
 - **"Nerede takılır, ne yapmalı?"** Akıştaki her hata mesajı, nedeni, kullanıcının ne yapabileceği ve o adıma giden düğme.
 - **Arama**: hata mesajı, sınıf, fonksiyon ya da alan adıyla.
 - **Bağlı akışlar** ve istenirse bu işte değişen satırlarda "+" işareti.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/problems-dark.png">
+  <img src="docs/problems-light.png" alt="Hata mesajları tablosu: neden, ne yapmalı ve adıma giden düğme">
+</picture>
 
 Bitmiş bir sayfa için `examples/shop/.flows/order.html` dosyasına bak. İçindeki mağaza uydurmadır.
 

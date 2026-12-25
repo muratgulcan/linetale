@@ -6,6 +6,11 @@ A Claude Code plugin that draws how a part of **your own project** works, as a c
 
 It is written for the people around the code as much as for developers: support, testers, analysts, new team members.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.png">
+  <img src="docs/flow-light.png" alt="A flowchart of creating an order; the selected step shows its code, with the meaning of the running line written below it">
+</picture>
+
 ## What you get
 One HTML file that opens in any browser, with nothing to install and nothing loaded from the internet:
 
@@ -14,6 +19,11 @@ One HTML file that opens in any browser, with nothing to install and nothing loa
 - **"Where does it stop, and what to do?"** Every error message in the flow with its cause, what the user can do, and a button to the step.
 - **Search** by error message, class, function or field name.
 - **Linked flows**, and an optional "+" on lines changed in the current work.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/problems-dark.png">
+  <img src="docs/problems-light.png" alt="Table of error messages with the cause, what to do and a button to the step">
+</picture>
 
 See `examples/shop/.flows/order.html` for a finished page. The shop in it is invented.
 
