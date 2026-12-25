@@ -1,6 +1,6 @@
 # Linetale
 
-[English](README.md)
+[![tests](https://github.com/muratgulcan/linetale/actions/workflows/test.yml/badge.svg)](https://github.com/muratgulcan/linetale/actions/workflows/test.yml) · [English](README.md)
 
 **Kodunun, ekipteki herkesin okuyabileceği akış şemaları. Alıntılanan her satır kaynak kodunla karşılaştırılır.**
 

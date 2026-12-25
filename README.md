@@ -1,6 +1,6 @@
 # Linetale
 
-[Türkçe](README.tr.md)
+[![tests](https://github.com/muratgulcan/linetale/actions/workflows/test.yml/badge.svg)](https://github.com/muratgulcan/linetale/actions/workflows/test.yml) · [Türkçe](README.tr.md)
 
 **Flowcharts of your code that anyone on the team can read. Every quoted line is checked against your source.**
 
