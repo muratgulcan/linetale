@@ -4,7 +4,7 @@
 
 **Kodunun, ekipteki herkesin okuyabileceği akış şemaları. Alıntılanan her satır kaynak kodunla karşılaştırılır.**
 
-**[Canlı demoyu aç](https://muratgulcan.github.io/linetale/)** · [Kurulum](#kurulum)
+**[Canlı demoyu aç](https://muratgulcan.github.io/linetale/)** · [Kurulum](#kurulum) · [Neler kontrol edilir?](#neler-kontrol-edilir)
 
 **Kendi projenin** bir bölümünün nasıl çalıştığını tıklanabilir bir akış şeması olarak çizen ve **çalışan her satırın ne dediğini düz dille yazan** bir Claude Code plugin'i. Alıntılanan bir satır ya da hata mesajı kodunla uyuşmazsa sayfa yazılmaz.
 
@@ -51,7 +51,7 @@ Claude Code'u kendi projende aç, kendi cümlenle iste ya da komutu kullan:
 
 Her iş projende kendi klasörüne konur: sayfa ve akış dosyası `.flows/<ad>/` altına yazılır, örneğin `.flows/order/order.html`. Programlama dili fark etmez. Sayfa, yazdığın dilde hazırlanır; Türkçe ve İngilizce hazır gelir, diğerlerini Claude çevirir.
 
-## Sayfaya neden güvenilir?
+## Neler kontrol edilir?
 Claude kodu okuyup bir akış dosyası yazar, sonra bir script bunu kaynak kodla karşılaştırır. Şu durumlarda sayfa yazılmaz:
 
 - gösterilen satır dosyada o satırda değilse,
@@ -61,8 +61,10 @@ Claude kodu okuyup bir akış dosyası yazar, sonra bir script bunu kaynak kodla
 
 Kod değişince `update`, yeri değişen satırları ve yeniden okunması gereken açıklamaları söyler.
 
+## Neler kontrol edilmez?
 Script, bir açıklamanın doğru olup olmadığını ya da bir koşulun atlanıp atlanmadığını bilemez. Claude'a ikisini de kontrol etmesi söylenir, ama Claude kodu çalıştırmadan okur. Önemli sayfaları kodu bilen birine okut.
 
+## Sayfayı paylaşmadan önce
 **Sayfanın içinde kaynak kodundan parçalar vardır.** Yalnızca o kodu görebilecek kişilerle paylaş.
 
 ## Geliştirme

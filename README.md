@@ -4,7 +4,7 @@
 
 **Flowcharts of your code that anyone on the team can read. Every quoted line is checked against your source.**
 
-**[Open the live demo](https://muratgulcan.github.io/linetale/)** · [Install](#install) · [Why the page can be trusted](#why-the-page-can-be-trusted)
+**[Open the live demo](https://muratgulcan.github.io/linetale/)** · [Install](#install) · [What is checked](#what-is-checked)
 
 A Claude Code plugin that draws how a part of **your own project** works, as a clickable flowchart, and tells you **what every running line says in plain language**. If a quoted line or error message does not match your code, no page is written.
 
@@ -51,7 +51,7 @@ Open Claude Code in your project and ask in your own words, or use the command:
 
 Each topic gets its own folder in your project: the page and its flow file are written to `.flows/<name>/`, for example `.flows/order/order.html`. Any programming language works. Pages come in the language you write in; English and Turkish texts are built in, Claude translates the rest.
 
-## Why the page can be trusted
+## What is checked
 Claude reads the code and writes a flow file; a script then compares it with your source. No page is written when
 
 - a quoted line is not on that line of the file,
@@ -61,8 +61,10 @@ Claude reads the code and writes a flow file; a script then compares it with you
 
 When the code changes, `update` names the lines that moved and the explanations to read again.
 
+## What is not checked
 The script cannot judge whether an explanation is right or whether a condition was overlooked. Claude is told to check both, but it reads the code without running it, so have important pages read by someone who knows the code.
 
+## Before you share a page
 **The page contains parts of your source code.** Share it only with people who may see that code.
 
 ## Develop
