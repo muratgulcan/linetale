@@ -2,7 +2,11 @@
 
 [English](README.md)
 
-**Kendi projenin** bir bölümünün nasıl çalıştığını tıklanabilir bir akış şeması olarak çizen ve **çalışan her satırın ne dediğini düz dille yazan** bir Claude Code plugin'i.
+**Kodunun, ekipteki herkesin okuyabileceği akış şemaları. Alıntılanan her satır kaynak kodunla karşılaştırılır.**
+
+**[Canlı demoyu aç](https://muratgulcan.github.io/linetale/)** · [Kurulum](#kurulum)
+
+**Kendi projenin** bir bölümünün nasıl çalıştığını tıklanabilir bir akış şeması olarak çizen ve **çalışan her satırın ne dediğini düz dille yazan** bir Claude Code plugin'i. Alıntılanan bir satır ya da hata mesajı kodunla uyuşmazsa sayfa yazılmaz.
 
 Yalnızca yazılımcılar için değil; destek, test, analiz ekipleri ve ekibe yeni katılanlar için de.
 
@@ -25,7 +29,7 @@ Her tarayıcıda açılan tek bir HTML dosyası. Kurulum istemez, internetten bi
   <img src="docs/problems-light.png" alt="Hata mesajları tablosu: neden, ne yapmalı ve adıma giden düğme">
 </picture>
 
-Bitmiş bir sayfada gezinmek için **[canlı demoyu aç](https://muratgulcan.github.io/linetale/)** (`examples/shop/.flows/order/order.html`). İçindeki mağaza uydurmadır.
+Görseller, `examples/shop` örneğinden üretilen [canlı demodan](https://muratgulcan.github.io/linetale/). İçindeki mağaza uydurmadır.
 
 ## Kurulum
 Claude Code ve Node.js 18 ya da üstü gerekir.
@@ -64,6 +68,7 @@ Script, bir açıklamanın doğru olup olmadığını ya da bir koşulun atlanı
 ## Geliştirme
 ```
 node --test tests/build.test.mjs
+node scripts/demo.mjs   # örnek sayfa değişince canlı demoyu yeniden üretir
 claude plugin validate plugins/linetale
 ```
 

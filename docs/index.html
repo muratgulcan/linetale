@@ -1,5 +1,13 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>How is an order created?</title>
+<html lang="en"><head><meta charset="utf-8"><title>Linetale: flowcharts of your code that anyone on the team can read</title>
+<meta name="description" content="A Claude Code plugin. Click a step to see its code and what each running line says. Every quoted line is checked against your source.">
+<link rel="canonical" href="https://muratgulcan.github.io/linetale/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muratgulcan.github.io/linetale/">
+<meta property="og:title" content="Linetale: flowcharts of your code that anyone on the team can read">
+<meta property="og:description" content="A Claude Code plugin. Click a step to see its code and what each running line says. Every quoted line is checked against your source.">
+<meta property="og:image" content="https://muratgulcan.github.io/linetale/flow-light.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#eef1ff);--zone:light-dark(#eef2ff,#141a30);--co:#1240e0;--line:light-dark(#1240e0,#8ea6ff);--stop:light-dark(#c4122f,#ff8a99);--stopbg:light-dark(#ffeef0,#3a121b);--hi:light-dark(#ffe98a,#5a4a00);--add:light-dark(#0a7a3d,#63dc98);--mute:light-dark(#4a5066,#b3bad6);--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -33,7 +41,9 @@ aside{position:fixed;inset:auto 0 0 0;height:56vh;background:var(--bg);border-to
 .mark{background:var(--hi);padding:1px 6px}.plus{color:var(--add);font-weight:700}
 @media(min-width:1150px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}aside{position:sticky;top:12px;height:calc(100vh - 24px);border:0;border-inline-start:4px solid var(--co);padding:6px 0 6px 22px}#close{display:none}}
 @media(max-width:1149px){main:has(aside:not([hidden])){padding-bottom:62vh}}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:14px max(3vw,16px);background:var(--zone)}.demo p{margin:0;flex:1 1 380px}.demo a{color:var(--line);font-weight:600;display:inline-flex;align-items:center;min-height:44px;margin-inline-end:20px}
 </style></head><body>
+<div class="demo"><p><b>Linetale demo.</b> This page was made by a Claude Code plugin that draws how a part of your own project works. The shop is invented.</p><div><a href="https://github.com/muratgulcan/linetale#install">Install Linetale</a><a href="https://github.com/muratgulcan/linetale">View on GitHub</a></div></div>
 <header><h1>How is an order created?</h1><p>Follow the flow from top to bottom. Click a step to see its code and what each line says.</p></header>
 <div class="top"><label for="q">Search the flows<input type="search" id="q" placeholder="Error message, class, function or field name" autocomplete="off" spellcheck="false"></label><div id="hits" role="status"></div>
 <details id="stuck"><summary>Where does it stop, and what to do?</summary><div id="rows"></div></details></div>

@@ -2,7 +2,11 @@
 
 [Türkçe](README.tr.md)
 
-A Claude Code plugin that draws how a part of **your own project** works, as a clickable flowchart, and tells you **what every running line says in plain language**.
+**Flowcharts of your code that anyone on the team can read. Every quoted line is checked against your source.**
+
+**[Open the live demo](https://muratgulcan.github.io/linetale/)** · [Install](#install) · [Why the page can be trusted](#why-the-page-can-be-trusted)
+
+A Claude Code plugin that draws how a part of **your own project** works, as a clickable flowchart, and tells you **what every running line says in plain language**. If a quoted line or error message does not match your code, no page is written.
 
 It is written for the people around the code as much as for developers: support, testers, analysts, new team members.
 
@@ -25,7 +29,7 @@ One HTML file that opens in any browser, with nothing to install and nothing loa
   <img src="docs/problems-light.png" alt="Table of error messages with the cause, what to do and a button to the step">
 </picture>
 
-**[Open the live demo](https://muratgulcan.github.io/linetale/)** to click through a finished page (`examples/shop/.flows/order/order.html`). The shop in it is invented.
+The pictures show the [live demo](https://muratgulcan.github.io/linetale/), built from `examples/shop`. The shop in it is invented.
 
 ## Install
 You need Claude Code and Node.js 18 or later.
@@ -64,6 +68,7 @@ The script cannot judge whether an explanation is right or whether a condition w
 ## Develop
 ```
 node --test tests/build.test.mjs
+node scripts/demo.mjs   # rebuild the live demo after the example page changes
 claude plugin validate plugins/linetale
 ```
 
