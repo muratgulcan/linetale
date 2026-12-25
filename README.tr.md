@@ -25,7 +25,7 @@ Her tarayıcıda açılan tek bir HTML dosyası. Kurulum istemez, internetten bi
   <img src="docs/problems-light.png" alt="Hata mesajları tablosu: neden, ne yapmalı ve adıma giden düğme">
 </picture>
 
-Bitmiş bir sayfa için `examples/shop/.flows/order/order.html` dosyasına bak. İçindeki mağaza uydurmadır.
+Bitmiş bir sayfada gezinmek için **[canlı demoyu aç](https://muratgulcan.github.io/linetale/)** (`examples/shop/.flows/order/order.html`). İçindeki mağaza uydurmadır.
 
 ## Kurulum
 Claude Code ve Node.js 18 ya da üstü gerekir.

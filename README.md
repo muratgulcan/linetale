@@ -25,7 +25,7 @@ One HTML file that opens in any browser, with nothing to install and nothing loa
   <img src="docs/problems-light.png" alt="Table of error messages with the cause, what to do and a button to the step">
 </picture>
 
-See `examples/shop/.flows/order/order.html` for a finished page. The shop in it is invented.
+**[Open the live demo](https://muratgulcan.github.io/linetale/)** to click through a finished page (`examples/shop/.flows/order/order.html`). The shop in it is invented.
 
 ## Install
 You need Claude Code and Node.js 18 or later.

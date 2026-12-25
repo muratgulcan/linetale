@@ -29,6 +29,10 @@ test('the example builds and its page is up to date', () => {
   assert.deepEqual(r.errors, []);
   assert.equal(r.html, fs.readFileSync(path.join(SHOP, '.flows/order/order.html'), 'utf8').replace(/\r\n/g, '\n'));
 });
+test('the live demo is the example page', () => {
+  const read = p => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(read(fileURLToPath(new URL('../docs/index.html', import.meta.url))), read(path.join(SHOP, '.flows/order/order.html')));
+});
 test('a moved line stops the build and tells where it is now', () => fails((d, s, dir) => edit(dir, 'src/orders.js', 'const orders', '\nconst orders'), /o3 src\/orders\.js:9 says .* now on line 10/));
 test('a changed line stops the build', () => fails((d, s, dir) => edit(dir, 'src/orders.js', 'quantity < 1', 'quantity < 2'), /o5 .*says/));
 test('a message that is not in the code stops the build', () => {
