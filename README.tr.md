@@ -25,7 +25,7 @@ Her tarayıcıda açılan tek bir HTML dosyası. Kurulum istemez, internetten bi
   <img src="docs/problems-light.png" alt="Hata mesajları tablosu: neden, ne yapmalı ve adıma giden düğme">
 </picture>
 
-Bitmiş bir sayfa için `examples/shop/.flows/order.html` dosyasına bak. İçindeki mağaza uydurmadır.
+Bitmiş bir sayfa için `examples/shop/.flows/order/order.html` dosyasına bak. İçindeki mağaza uydurmadır.
 
 ## Kurulum
 Claude Code ve Node.js 18 ya da üstü gerekir.
@@ -45,7 +45,7 @@ Claude Code'u kendi projende aç, kendi cümlenle iste ya da komutu kullan:
 /linetale:draw update siparis
 ```
 
-Sayfa ve akış dosyası projendeki `.flows/` klasörüne yazılır. Programlama dili fark etmez. Sayfa, yazdığın dilde hazırlanır; Türkçe ve İngilizce hazır gelir, diğerlerini Claude çevirir.
+Her iş projende kendi klasörüne konur: sayfa ve akış dosyası `.flows/<ad>/` altına yazılır, örneğin `.flows/order/order.html`. Programlama dili fark etmez. Sayfa, yazdığın dilde hazırlanır; Türkçe ve İngilizce hazır gelir, diğerlerini Claude çevirir.
 
 ## Sayfaya neden güvenilir?
 Claude kodu okuyup bir akış dosyası yazar, sonra bir script bunu kaynak kodla karşılaştırır. Şu durumlarda sayfa yazılmaz:

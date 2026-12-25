@@ -26,7 +26,7 @@ Start at the entry point and read every function on the way until the result is 
 - If something cannot be settled by reading (a value from a remote service, a plugin loaded at run time), say so in that step's `note`.
 
 ## 3. Write the flow file
-Read `references/format.md` first. Save to `.flows/<name>.flow.json` in the project root (`<name>`: short, lower case, hyphens), with `"root": ".."`.
+Read `references/format.md` first. Every topic gets its own folder: save to `.flows/<name>/<name>.flow.json` in the project root (`<name>`: short, lower case, hyphens), with `"root": "../.."`. The page is written into the same folder; put nothing directly in `.flows/`. If `.flows/<name>/` already holds a different topic, choose another name; if it holds this one, update it.
 
 Steps
 - One step = one thing a person would say happens. Not one step per line, not one step per file.
@@ -43,7 +43,7 @@ Problems
 
 ## 4. Build and correct
 ```
-node "${CLAUDE_SKILL_DIR}/scripts/build.mjs" .flows/<name>.flow.json
+node "${CLAUDE_SKILL_DIR}/scripts/build.mjs" .flows/<name>/<name>.flow.json
 ```
 Needs Node.js 18 or later; if it is missing, say so and stop. The script prints all errors at once. For each one, open the source line again and correct the flow file, then run it again until the page is written.
 
@@ -57,5 +57,5 @@ Last, go through the steps once from start to end against the code: right order,
 Give the full path of the HTML file, which flows it holds and what could not be settled by reading. If you noticed a likely bug on the way, tell it separately as something read in the code, not tested; do not change the code. The page contains source code, so mention that before it is shared outside the team. Do not commit the files unless asked.
 
 ## Updating a page
-For `update <name>`, or when the code has changed: run the script with `--check` on the existing flow file. It names every line that moved or changed, and every explanation whose code changed below it. Read those places again, correct them, look for new conditions in the changed functions, then build.
+For `update <name>`, or when the code has changed: run the script with `--check` on the existing flow file. An older flow file may still lie directly in `.flows/`; update it where it is, with its `"root": ".."`, and do not make a second copy. The script names every line that moved or changed, and every explanation whose code changed below it. Read those places again, correct them, look for new conditions in the changed functions, then build.
 To mark the lines added in the current work with "+", set `diffBase` to the main branch (for example `origin/main`).

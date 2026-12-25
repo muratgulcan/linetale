@@ -14,7 +14,7 @@ const run = (change = () => {}, before) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'linetale-'));
   try {
     fs.cpSync(SHOP, dir, { recursive: true });
-    const file = path.join(dir, '.flows/order.flow.json'), doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const file = path.join(dir, '.flows/order/order.flow.json'), doc = JSON.parse(fs.readFileSync(file, 'utf8'));
     before?.(dir);
     change(doc, Object.fromEntries(doc.flows.flatMap(f => f.steps).map(s => [s.id, s])), dir);
     fs.writeFileSync(file, JSON.stringify(doc));
@@ -27,7 +27,7 @@ const edit = (dir, file, a, b) => { const p = path.join(dir, file), t = fs.readF
 test('the example builds and its page is up to date', () => {
   const r = run();
   assert.deepEqual(r.errors, []);
-  assert.equal(r.html, fs.readFileSync(path.join(SHOP, '.flows/order.html'), 'utf8').replace(/\r\n/g, '\n'));
+  assert.equal(r.html, fs.readFileSync(path.join(SHOP, '.flows/order/order.html'), 'utf8').replace(/\r\n/g, '\n'));
 });
 test('a moved line stops the build and tells where it is now', () => fails((d, s, dir) => edit(dir, 'src/orders.js', 'const orders', '\nconst orders'), /o3 src\/orders\.js:9 says .* now on line 10/));
 test('a changed line stops the build', () => fails((d, s, dir) => edit(dir, 'src/orders.js', 'quantity < 1', 'quantity < 2'), /o5 .*says/));

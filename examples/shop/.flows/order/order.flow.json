@@ -1,6 +1,6 @@
 {
   "lang": "en",
-  "root": "..",
+  "root": "../..",
   "title": "How is an order created?",
   "intro": "Follow the flow from top to bottom. Click a step to see its code and what each line says.",
   "flows": [

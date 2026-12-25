@@ -1,6 +1,6 @@
 {
   "name": "linetale",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Draws a clickable algorithm flowchart of any part of your project, explains every running line in plain language and lists where users get stuck. Every quoted line is checked against your code.",
   "author": {
     "name": "muratgulcan",

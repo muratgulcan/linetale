@@ -3,8 +3,8 @@
 ```jsonc
 {
   "lang": "en",                 // page language: "en" and "tr" are built in
-  "root": "..",                 // project root, relative to this file
-  "roots": { "api": "../../api" }, // optional other repositories; then write files as "api:src/x.py"
+  "root": "../..",              // project root, relative to this file
+  "roots": { "api": "../../../api" }, // optional other repositories; then write files as "api:src/x.py"
   "diffBase": "origin/main",    // optional: marks lines changed since this commit or branch with "+"
   "title": "How is an order created?",
   "intro": "Follow the flow from top to bottom. Click a step to see its code and what each line says.",
@@ -54,7 +54,7 @@
 - `text`: at most two lines in the shape. About 40 characters in a diamond, 55 in the others, 16 in start and end. Different for every step of a flow.
 - `side: true` puts the step in the right column, beside the main step written before it. `beside: "<id>"` puts it beside another earlier main step. One side step per main step.
 - `noCode: "<reason>"` instead of `code`, for something that happens outside the project.
-- `links`: flow ids in this file, or `{ "title": "...", "href": "other.html#f-<flow id>" }`.
+- `links`: flow ids in this file, or `{ "title": "...", "href": "../other/other.html#f-<flow id>" }` for a page in another folder of `.flows/`.
 - `problems` may also be on a decision or process, for example when messages are collected and shown together.
 
 ## Code blocks

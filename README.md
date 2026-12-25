@@ -25,7 +25,7 @@ One HTML file that opens in any browser, with nothing to install and nothing loa
   <img src="docs/problems-light.png" alt="Table of error messages with the cause, what to do and a button to the step">
 </picture>
 
-See `examples/shop/.flows/order.html` for a finished page. The shop in it is invented.
+See `examples/shop/.flows/order/order.html` for a finished page. The shop in it is invented.
 
 ## Install
 You need Claude Code and Node.js 18 or later.
@@ -45,7 +45,7 @@ Open Claude Code in your project and ask in your own words, or use the command:
 /linetale:draw update order
 ```
 
-The page and its flow file are written to `.flows/` in your project. Any programming language works. Pages come in the language you write in; English and Turkish texts are built in, Claude translates the rest.
+Each topic gets its own folder in your project: the page and its flow file are written to `.flows/<name>/`, for example `.flows/order/order.html`. Any programming language works. Pages come in the language you write in; English and Turkish texts are built in, Claude translates the rest.
 
 ## Why the page can be trusted
 Claude reads the code and writes a flow file; a script then compares it with your source. No page is written when
